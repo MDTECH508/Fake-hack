@@ -1,971 +1,457 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ht">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BLAST CONFIG</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
+:root{
+  --bg:#17181a; --panel:#212226; --panel2:#282a2f; --line:#35373d;
+  --txt:#e7e8ea; --muted:#9298a2; --acc:#b6c0cc; --fir:#5f7566; --berry:#8f5555;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;color:#f5f5f5;font-family:'Inter',system-ui,sans-serif;padding:16px;background:#0a0a0a;display:flex;flex-direction:column;justify-content:center;-webkit-font-smoothing:antialiased}
-.center{max-width:400px;width:100%;margin:0 auto}
-.card{background:#131313;border:1px solid #262626;border-radius:22px;padding:22px;margin-top:14px}
-.top{text-align:center;padding:8px 0 2px}
-.sub{font-size:10px;letter-spacing:4px;color:#a1a1aa;margin-top:10px;font-weight:600}
-.badge{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:7px 14px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:1.2px;color:#e5e5e5;border:1px solid #333;background:#1a1a1a}
-.dot{width:7px;height:7px;background:#fff;border-radius:50%}
-h3{font-size:11px;letter-spacing:1.6px;margin-bottom:14px;color:#e5e5e5;font-weight:800}
-h3 span{color:#a1a1aa}
-label{font-size:11px;letter-spacing:1.2px;color:#a1a1aa;font-weight:700;display:block;margin-top:12px}
-label:first-child{margin-top:0}
-input{width:100%;background:#0a0a0a;border:1px solid #333;color:#fff;padding:14px;border-radius:13px;margin-top:8px;font-size:12px;text-align:center;letter-spacing:1px;outline:none;font-family:'JetBrains Mono',monospace;font-weight:700}
-input:focus{border-color:#fff}
-input::placeholder{color:#525252}
-input.error{border-color:#ff5555!important}
-input:disabled{opacity:.4;cursor:not-allowed}
-.btn{width:100%;margin-top:14px;padding:15px;border:none;border-radius:13px;background:#fff;color:#000;font-weight:900;font-size:13px;letter-spacing:1.2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit}
-.btn:active{transform:scale(.98)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.btn2{width:100%;margin-top:10px;padding:13px;border:1px solid #333;border-radius:13px;background:#1a1a1a;color:#fff;font-weight:800;font-size:12px;letter-spacing:1px;cursor:pointer;font-family:inherit}
-.btn2:disabled{opacity:.4;cursor:not-allowed}
-.msg{text-align:center;font-size:12px;font-weight:600;margin-top:12px;min-height:18px;color:#ff7777}
-.msg.ok{color:#fff}
-.timer{text-align:center}
-.timer .big{font-size:30px;font-weight:900;color:#fff;font-family:'JetBrains Mono',monospace;letter-spacing:1px}
-.timer p{font-size:12px;color:#a1a1aa;margin-top:6px;word-break:break-all}
-.menu{display:flex;flex-direction:column;gap:12px}
-.opt{display:flex;justify-content:space-between;align-items:center;padding:16px;border-radius:18px;cursor:pointer;background:#1a1a1a;border:1px solid #2a2a2a}
-.opt.active{border-color:#fff}
-.opt-left{display:flex;gap:13px;align-items:center}
-.icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#0a0a0a;border:1px solid #2a2a2a;flex-shrink:0}
-.icon svg{width:24px;height:24px}
-.opt b{font-size:15px;display:block;font-weight:800;color:#fff}
-.opt small{color:#a1a1aa;font-size:11px;display:block;margin-top:2px}
-.right{display:flex;gap:9px;align-items:center}
-.pct{font-size:11px;font-weight:800;color:#fff;background:#262626;border:1px solid #3a3a3a;padding:6px 10px;border-radius:99px;font-family:'JetBrains Mono',monospace}
-.switch{width:56px;height:30px;background:#262626;border:1px solid #3a3a3a;border-radius:99px;position:relative;flex-shrink:0}
-.switch::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;background:#a1a1aa;border-radius:50%;transition:.2s}
-.switch.on{background:#fff;border-color:#fff}
-.switch.on::after{left:29px;background:#000}
-.safe-row{display:flex;justify-content:space-between;align-items:center;padding:14px;border:1px solid #2a2a2a;border-radius:16px;background:#1a1a1a;margin-top:12px}
-.safe-row b{font-size:13px}
-.safe-row small{color:#a1a1aa;font-size:11px}
-.box{margin-top:12px;padding:14px;border:1px dashed #3a3a3a;border-radius:14px;background:#0a0a0a}
-.box-val{font-family:'JetBrains Mono',monospace;font-size:12px;margin-top:6px;color:#fff;word-break:break-all}
-.box-note{font-size:10px;color:#525252;margin-top:6px;line-height:1.6}
-.safe{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:16px;font-size:11px;font-weight:800;letter-spacing:1.2px;color:#fff;border:1px solid #2a2a2a;background:#1a1a1a}
-.logout{margin-top:12px;width:100%;background:transparent;border:1px solid #2a2a2a;color:#a1a1aa;padding:12px;border-radius:12px;font-size:12px;font-weight:700;letter-spacing:1px;cursor:pointer}
-.powered{margin-top:22px;text-align:center;padding-top:16px;border-top:1px solid #262626}
-.powered .p1{font-size:10px;letter-spacing:3px;color:#a1a1aa;font-weight:700}
-.powered .p2{font-size:13px;font-weight:900;letter-spacing:1.5px;margin-top:5px;color:#fff}
-.powered .p2 span{color:#a1a1aa}
+body{min-height:100vh;background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;
+  padding:16px;display:flex;flex-direction:column;justify-content:center;-webkit-font-smoothing:antialiased}
+.shell{max-width:430px;width:100%;margin:0 auto}
+
+/* header */
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:40px;height:40px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center}
+.mark svg{width:20px;height:20px;stroke:var(--acc)}
+.brand b{display:block;font-size:13px;letter-spacing:2.4px;font-weight:800}
+.brand small{display:block;font-size:9.5px;letter-spacing:2.6px;color:var(--muted);margin-top:2px}
+.chip{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:1px;font-weight:700;
+  color:var(--muted);background:var(--panel2);border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--fir)}
+
+/* cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+.card h3{font-size:10px;letter-spacing:2.2px;color:var(--muted);font-weight:800;margin-bottom:14px}
+.card h3 span{color:#6d737d}
+
+/* login */
+label{display:block;font-size:10px;letter-spacing:1.8px;color:var(--muted);font-weight:700;margin-bottom:8px}
+input{width:100%;padding:14px;border-radius:11px;border:1px solid var(--line);background:#191a1d;
+  color:var(--txt);font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;
+  letter-spacing:1.4px;text-align:center;outline:none}
+input::placeholder{color:#52565e;letter-spacing:1.2px}
+input:focus{border-color:#4d525b}
+input.err{border-color:var(--berry)}
+.btn{width:100%;margin-top:12px;padding:14px;border:0;border-radius:11px;background:var(--acc);
+  color:#1a1b1e;font-weight:800;font-size:12.5px;letter-spacing:1.6px;cursor:pointer;font-family:inherit}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}
+.msg{font-size:11.5px;text-align:center;min-height:16px;margin-top:10px;color:#b57c7c;font-weight:600}
+.msg.ok{color:#8fae97}
+.note{font-size:10px;color:#5f636b;text-align:center;margin-top:8px;line-height:1.7}
+
+/* timer */
+.timer{text-align:center;padding:20px}
+.timer .val{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;letter-spacing:1px}
+.timer .st{font-size:11px;color:var(--muted);margin-top:8px}
+
+/* options */
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;
+  background:var(--panel2);border:1px solid var(--line);border-radius:12px;margin-bottom:9px;cursor:pointer}
+.opt.on{border-color:#4a5058}
+.opt .left{display:flex;align-items:center;gap:11px;min-width:0}
+.ico{width:36px;height:36px;flex:0 0 36px;border-radius:9px;background:#1c1d20;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center}
+.ico svg{width:18px;height:18px;stroke:var(--acc);fill:none;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round}
+.opt b{font-size:13px;font-weight:700;display:block}
+.opt small{font-size:10.5px;color:var(--muted);display:block;margin-top:2px}
+.right{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.tag{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.8px;color:var(--muted);
+  border:1px solid var(--line);background:#1c1d20;padding:4px 7px;border-radius:6px}
+.switch{width:44px;height:24px;border-radius:99px;background:#1c1d20;border:1px solid var(--line);position:relative;flex:0 0 auto}
+.switch::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;
+  background:#6d737d;transition:left .18s,background .18s}
+.switch.on{background:var(--fir);border-color:#4a5c4f}
+.switch.on::after{left:22px;background:#e7e8ea}
+
+/* script */
+pre.out{margin-top:12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#191a1d;
+  font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.6;color:#a9b2bd;
+  max-height:250px;overflow:auto;white-space:pre}
+.row2{display:flex;gap:8px}
+.row2 .btn{margin-top:0}
+
+/* ad modal */
+.ads{position:fixed;inset:0;background:rgba(12,13,15,.82);display:flex;align-items:center;
+  justify-content:center;padding:18px;z-index:50}
+.ads .inside{max-width:390px;width:100%;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:24px;text-align:center}
+.ads .badge{display:inline-flex;align-items:center;gap:6px;font-size:9px;letter-spacing:2px;font-weight:800;
+  color:var(--muted);border:1px solid var(--line);background:var(--panel2);padding:5px 10px;border-radius:6px}
+.ads h2{font-size:17px;font-weight:800;letter-spacing:.3px;margin:14px 0 8px}
+.ads p{font-size:12px;color:var(--muted);line-height:1.75}
+.steps{text-align:left;margin:16px 0 6px}
+.step{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:11.5px}
+.step:first-child{border-top:0}
+.step .n{flex:0 0 18px;height:18px;border-radius:5px;background:var(--panel2);border:1px solid var(--line);
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;display:flex;align-items:center;justify-content:center;
+  color:var(--muted)}
+.ads .tiny{font-size:9.5px;letter-spacing:1.6px;color:#5f636b;margin-top:14px}
 .hidden{display:none!important}
-.status-dot{width:8px;height:8px;border-radius:50%;background:#525252}
-.status-dot.on{background:#fff;box-shadow:0 0 10px #fff}
-.file-input{display:none}
-.lock-banner{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#1a0f0f;border:1px solid #4a1f1f;border-radius:14px;margin-top:14px;font-size:12px;color:#ff7777;font-weight:600}
-.lock-banner svg{flex-shrink:0;width:18px;height:18px}
-.lock-banner.unlocked{background:#0f1f14;border-color:#1f4a2a;color:#4ade80}
-.pkg-status{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.5px;margin-top:8px;color:#4ade80}
-.pkg-status svg{width:12px;height:12px}
-.pkg-status.locked{color:#ff7777}
-
-.engine{padding:14px;border:1px solid #2a2a2a;border-radius:16px;background:#0f1a0f;margin-top:8px}
-.engine-title{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1.2px;color:#4ade80;margin-bottom:12px}
-.engine-title .pulse{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:pulse 1.5s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-
-.ram-bar-wrap{margin-bottom:12px}
-.ram-bar-label{display:flex;justify-content:space-between;font-size:10px;font-weight:800;letter-spacing:.8px;color:#a1a1aa;margin-bottom:6px}
-.ram-bar-label span:last-child{color:#4ade80;font-family:'JetBrains Mono',monospace}
-.ram-bar{height:8px;background:#1a1a1a;border-radius:99px;overflow:hidden;position:relative;border:1px solid #2a2a2a}
-.ram-bar-fill{height:100%;background:linear-gradient(90deg,#4ade80,#22c55e);border-radius:99px;transition:width .6s ease;box-shadow:0 0 10px rgba(74,222,128,0.5)}
-.ram-bar-reserve{position:absolute;top:0;right:0;height:100%;background:rgba(255,255,255,0.15);border-left:1px solid rgba(255,255,255,0.4)}
-.ram-bar-labels{display:flex;justify-content:space-between;font-size:9px;color:#525252;margin-top:4px;font-family:'JetBrains Mono',monospace}
-
-.engine-row{display:flex;justify-content:space-between;font-size:11px;padding:6px 0;border-bottom:1px solid #1a1a1a}
-.engine-row:last-child{border-bottom:none}
-.engine-row span:first-child{color:#a1a1aa}
-.engine-row span:last-child{color:#4ade80;font-family:'JetBrains Mono',monospace;font-weight:700;text-align:right;max-width:60%}
-
-.device-panel{padding:14px;border:1px solid #2a2a2a;border-radius:16px;background:#0a0a14;margin-top:8px}
-.device-panel .engine-title{color:#6ea8ff}
-.device-panel .engine-title .pulse{background:#6ea8ff;box-shadow:0 0 8px #6ea8ff}
-.device-row{display:flex;justify-content:space-between;font-size:11px;padding:6px 0;border-bottom:1px solid #1a1a1a}
-.device-row:last-child{border-bottom:none}
-.device-row span:first-child{color:#a1a1aa}
-.device-row span:last-child{color:#6ea8ff;font-family:'JetBrains Mono',monospace;font-weight:700;text-align:right;max-width:60%;word-break:break-word}
-
-.tier{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:99px;font-size:9px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}
-.tier.low{background:#4a1f1f;color:#ff9999;border:1px solid #7a2f2f}
-.tier.mid{background:#4a3f1f;color:#ffcc66;border:1px solid #7a652f}
-.tier.high{background:#1f4a2a;color:#4ade80;border:1px solid #2f7a4a}
-.tier.ultra{background:#1f2f4a;color:#6ea8ff;border:1px solid #2f4f7a}
-
-.ip-row{display:flex;justify-content:space-between;font-size:11px;padding:6px 0;border-bottom:1px solid #1a1a1a}
-.ip-row:last-child{border-bottom:none}
-.ip-row span:first-child{color:#a1a1aa}
-.ip-row span:last-child{color:#ff8ed4;font-family:'JetBrains Mono',monospace;font-weight:700;text-align:right}
+.foot{text-align:center;font-size:9.5px;letter-spacing:2px;color:#4f535b;margin-top:16px}
 </style>
 </head>
 <body>
-<div class="center">
+<div class="shell">
 
-<!-- LOGIN -->
-<div id="loginPage">
-  <div class="top">
-    <svg width="220" height="58" viewBox="0 0 220 58" fill="none"><rect x="2" y="2" width="54" height="54" rx="14" fill="#171717" stroke="#404040" stroke-width="1.5"/><path d="M33 12 L20 31 H30 L27 46 L42 26 H32 L35 12 Z" fill="#fff"/><text x="64" y="27" font-family="Inter, Arial" font-size="22" font-weight="900" letter-spacing="1.5" fill="#fff">BLAST</text><text x="64" y="46" font-family="Inter, Arial" font-size="12" font-weight="800" letter-spacing="4.5" fill="#a1a1aa">CONFIG</text></svg>
-    <div class="sub">JUST A CONFIG &nbsp;•&nbsp; FULL SAFE</div>
-    <div class="badge"><span class="dot"></span> LOGIN</div>
+  <div class="head">
+    <div class="brand">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>
+        </svg>
+      </div>
+      <div><b>BLAST</b><small>CONFIG</small></div>
+    </div>
+    <div class="chip"><span class="dot"></span> <span id="srcChip">LOADING</span></div>
   </div>
-  <div class="card">
-    <label>ENTER YOUR KEY</label>
-    <input id="keyInput" placeholder="BLAST-XXXX" autocomplete="off">
-    <button class="btn" onclick="login()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-      LOGIN
-    </button>
-    <div class="msg" id="loginMsg"></div>
-    <button class="btn2" onclick="document.getElementById('uploadInputLogin').click()">UPLOAD localConfig.json</button>
-    <input type="file" id="uploadInputLogin" class="file-input" accept=".json,application/json" onchange="importConfig(event, true)">
-    <div class="box-note" style="text-align:center">Upload fichye ki fin telechaje a — li ap ranpli Key pou ou.</div>
+
+  <!-- LOGIN -->
+  <div id="loginView">
+    <div class="card">
+      <h3>ACCESS KEY</h3>
+      <label>ENTER YOUR KEY</label>
+      <input id="keyInput" placeholder="BLAST-XXXX" autocomplete="off">
+      <button class="btn" onclick="login()">LOGIN</button>
+      <div class="msg" id="loginMsg"></div>
+    </div>
+    <div class="foot">BLAST · TECHNOLOGY</div>
   </div>
-  <div class="powered"><div class="p1">POWERED BY</div><div class="p2">BLAST <span>TECHNOLOGY</span></div></div>
+
+  <!-- DASHBOARD -->
+  <div id="dashView" class="hidden">
+    <div class="card timer">
+      <h3>TIME LEFT</h3>
+      <div class="val" id="timeLeft">00 : 00 : 00</div>
+      <div class="st" id="statusLine">Active</div>
+    </div>
+
+    <div class="card">
+      <h3>MODULES · <span id="verLine">v—</span></h3>
+      <div id="featList"></div>
+    </div>
+
+    <div class="card">
+      <h3>SCRIPT · <span id="pkgLine">com.dts.freefireth</span></h3>
+      <div class="row2">
+        <button class="btn" id="copyBtn" onclick="copyScript()">COPY SCRIPT</button>
+        <button class="btn ghost" onclick="downloadConfig()">CONFIG</button>
+      </div>
+      <pre class="out" id="scriptOut"></pre>
+    </div>
+
+    <button class="btn ghost" onclick="logout()">LOGOUT / CHANGE KEY</button>
+    <div class="foot">BLAST · TECHNOLOGY</div>
+  </div>
 </div>
 
-<!-- DASHBOARD -->
-<div id="configPage" class="hidden">
-  <div class="top">
-    <svg width="180" height="48" viewBox="0 0 220 58" fill="none"><rect x="2" y="2" width="54" height="54" rx="14" fill="#171717" stroke="#404040" stroke-width="1.5"/><path d="M33 12 L20 31 H30 L27 46 L42 26 H32 L35 12 Z" fill="#fff"/><text x="64" y="27" font-family="Inter, Arial" font-size="22" font-weight="900" letter-spacing="1.5" fill="#fff">BLAST</text><text x="64" y="46" font-family="Inter, Arial" font-size="12" font-weight="800" letter-spacing="4.5" fill="#a1a1aa">CONFIG</text></svg>
-    <div class="sub">DASHBOARD</div>
-    <div class="badge"><span class="dot"></span> <span id="welcomeKey">BLAST-XXXX</span></div>
+<!-- AD / THANKS -->
+<div id="adsView" class="ads hidden">
+  <div class="inside">
+    <span class="badge">BLAST · ACTIVATED</span>
+    <h2 id="adsTitle">Thanks for choosing BLAST</h2>
+    <p id="adsMsg">For first, download the files localConfig and add it on.</p>
+    <div class="steps" id="adsSteps"></div>
+    <button class="btn" onclick="adsDownload()">DOWNLOAD localConfig.json</button>
+    <button class="btn ghost" onclick="closeAds()">CONTINUE</button>
+    <div class="tiny">FULL SAFE · JUST A CONFIG</div>
   </div>
-
-  <div class="card timer">
-    <h3>TIME LEFT</h3>
-    <div class="big" id="timeLeft">00 : 00 : 00</div>
-    <p id="status">Active</p>
-  </div>
-
-  <!-- DEVICE DETECTION -->
-  <div class="card">
-    <h3>DEVICE DETECTION &nbsp;•&nbsp; <span id="tierBadgeWrap"><span class="tier mid" id="tierBadge">DETECTING</span></span></h3>
-    <div class="device-panel">
-      <div class="engine-title"><span class="pulse"></span> DETECTED HARDWARE</div>
-      <div class="device-row"><span>Device Model</span><span id="devModel">—</span></div>
-      <div class="device-row"><span>Android Version</span><span id="devAndroid">—</span></div>
-      <div class="device-row"><span>CPU Cores</span><span id="devCores">—</span></div>
-      <div class="device-row"><span>Total RAM</span><span id="devRam">—</span></div>
-      <div class="device-row"><span>Reserved for Game</span><span id="devReserved">—</span></div>
-      <div class="device-row"><span>Target FPS</span><span id="devFps">—</span></div>
-      <div class="device-row"><span>Refresh Rate</span><span id="devRefresh">—</span></div>
-    </div>
-
-    <!-- IP DETECTION -->
-    <div class="device-panel" style="background:#140a14;margin-top:10px">
-      <div class="engine-title" style="color:#ff8ed4"><span class="pulse" style="background:#ff8ed4;box-shadow:0 0 8px #ff8ed4"></span> NETWORK</div>
-      <div class="ip-row"><span>IP Address</span><span id="devIP">Detecting...</span></div>
-      <div class="ip-row"><span>ISP / Provider</span><span id="devISP">—</span></div>
-      <div class="ip-row"><span>Country</span><span id="devCountry">—</span></div>
-      <div class="ip-row"><span>City / Region</span><span id="devCity">—</span></div>
-      <div class="ip-row"><span>Connection</span><span id="devConn">—</span></div>
-    </div>
-  </div>
-
-  <!-- FPS ENGINE -->
-  <div class="card">
-    <h3>FPS ENGINE &nbsp;•&nbsp; <span>60s CYCLE</span></h3>
-    <div class="engine">
-      <div class="engine-title"><span class="pulse"></span> ACTIVE — AUTO REFRESH</div>
-
-      <div class="ram-bar-wrap">
-        <div class="ram-bar-label">
-          <span>RAM AVAILABLE</span>
-          <span id="ramPercent">—</span>
-        </div>
-        <div class="ram-bar">
-          <div class="ram-bar-fill" id="ramBarFill" style="width:70%"></div>
-          <div class="ram-bar-reserve" id="ramBarReserve" style="width:30%"></div>
-        </div>
-        <div class="ram-bar-labels">
-          <span id="ramUsedLabel">0 MB</span>
-          <span id="ramTotalLabel">0 MB</span>
-        </div>
-      </div>
-
-      <div class="engine-row"><span>Last FPS Refresh</span><span id="lastFps">—</span></div>
-      <div class="engine-row"><span>Last Memory Clean</span><span id="lastRam">—</span></div>
-      <div class="engine-row"><span>RAM Freed (session)</span><span id="ramFreed">0 MB</span></div>
-      <div class="engine-row"><span>Next cycle</span><span id="nextCycle">60s</span></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>DASHBOARD MENU &nbsp;•&nbsp; <span>CONFIG</span></h3>
-    <div class="menu">
-      <div class="opt" id="optAim" onclick="toggleOpt('aim')">
-        <div class="opt-left">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="#fff"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></div>
-          <div><b>AIM 70%</b><small>Smooth aim assist</small></div>
-        </div>
-        <div class="right"><span class="pct">70%</span><div class="switch" id="swAim"></div></div>
-      </div>
-      <div class="opt" id="optFps" onclick="toggleOpt('fps')">
-        <div class="opt-left">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-          <div><b>60 FPS BOOST</b><small>Force RAM 3GB for game</small></div>
-        </div>
-        <div class="right"><span class="pct">60 FPS</span><div class="switch" id="swFps"></div></div>
-      </div>
-
-      <div class="opt" id="optRegedit" onclick="toggleOpt('regedit')">
-        <div class="opt-left">
-          <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#b48eff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="4 17 10 11 4 5"/>
-              <line x1="12" y1="19" x2="20" y2="19"/>
-            </svg>
-          </div>
-          <div><b>REGEDIT</b><small>Touch + performance tuning</small></div>
-        </div>
-        <div class="right"><span class="pct">TUNE</span><div class="switch" id="swRegedit"></div></div>
-      </div>
-    </div>
-
-    <div class="safe-row" style="margin-top:14px;border-color:#fff;background:#0f0f0f">
-      <div style="display:flex;gap:10px;align-items:center">
-        <span class="status-dot on" id="safeDot"></span>
-        <div>
-          <b>HOLO SAFE</b><br>
-          <small>Master unlock — enables localConfig access</small>
-        </div>
-      </div>
-      <div class="switch" id="swSafe" onclick="toggleSafe(event)"></div>
-    </div>
-
-    <div class="lock-banner" id="lockBanner">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      <span id="lockText">localConfig.json LOCKED — toggle HOLO SAFE to unlock</span>
-    </div>
-
-    <div class="box">
-      <label style="margin-top:0">PACKAGE NAME (DISPLAY ONLY)</label>
-      <input id="pkgInput" value="com.dts.freefireth" oninput="updatePkg()">
-      <div class="box-val" id="pkgVal">com.dts.freefireth</div>
-      <div class="pkg-status locked" id="pkgStatus">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <span>PACKAGE LOCKED — HOLO SAFE required</span>
-      </div>
-      <div class="box-note">Display only. No access, no inject, no game connection.</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>LOCAL CONFIG &nbsp;•&nbsp; <span>EXPORT / IMPORT</span></h3>
-    <button class="btn" id="downloadBtn" onclick="downloadLocalConfig()" disabled>
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      DOWNLOAD localConfig.json
-    </button>
-    <button class="btn2" onclick="refreshDevice()">🔄 REFRESH DEVICE INFO</button>
-    <button class="btn2" onclick="document.getElementById('uploadInput').click()">UPLOAD localConfig.json</button>
-    <input type="file" id="uploadInput" class="file-input" accept=".json,application/json" onchange="importConfig(event, false)">
-    <div class="msg ok" id="configMsg"></div>
-    <div class="box-note" style="text-align:center">Holo Safe ON = file available. OFF = locked.<br>Device + IP info auto-injected into JSON.</div>
-    <a href="install.html" style="display:block;text-align:center;margin-top:10px;font-size:11px;color:#6ea8ff;text-decoration:none;font-weight:700;letter-spacing:.5px">📖 HOW TO INSTALL ON ANDROID →</a>
-  </div>
-
-  <div class="safe"><span class="dot"></span> FULL SAFE &nbsp;•&nbsp; JUST A CONFIG &nbsp;•&nbsp; BLAST CONFIG</div>
-  <button class="logout" onclick="logout()">LOGOUT / CHANGE KEY</button>
-  <div class="powered"><div class="p1">POWERED BY</div><div class="p2">BLAST <span>TECHNOLOGY</span></div></div>
 </div>
 
-</div>
 <script>
-/* ═══════════════════════════════════════════════════════════════════
-   CONSTANTS
-   ═══════════════════════════════════════════════════════════════════ */
-const OFFICIAL_SITE = "https://fake-hack-three.vercel.app/";
-const RESERVED_RAM_MB = 3000;
+/* ══════════════════════════════════════════════════════
+   BLAST CONFIG v3.2 — grey theme, SVG icons, no glow
+   ══════════════════════════════════════════════════════ */
+const REMOTE_CONFIG = "https://fake-hack-three.vercel.app/localConfig.json";
+const LS_KEY = "blast_key", LS_END = "blast_end", LS_DUR = "blast_dur", LS_ON = "blast_on";
 
-/* ═══════════════════════════════════════════════════════════════════
-   60 PRE-LOADED KEYS
-   ═══════════════════════════════════════════════════════════════════ */
-const KEYS_DB = [
-  { code: "BLAST-1D-A1B2", duration: 1 },{ code: "BLAST-1D-C3D4", duration: 1 },
-  { code: "BLAST-1D-E5F6", duration: 1 },{ code: "BLAST-1D-G7H8", duration: 1 },
-  { code: "BLAST-1D-I9J0", duration: 1 },{ code: "BLAST-1D-K1L2", duration: 1 },
-  { code: "BLAST-1D-M3N4", duration: 1 },{ code: "BLAST-1D-O5P6", duration: 1 },
-  { code: "BLAST-1D-Q7R8", duration: 1 },{ code: "BLAST-1D-S9T0", duration: 1 },
-  { code: "BLAST-1D-U1V2", duration: 1 },{ code: "BLAST-1D-W3X4", duration: 1 },
-  { code: "BLAST-1D-Y5Z6", duration: 1 },{ code: "BLAST-1D-A7B8", duration: 1 },
-  { code: "BLAST-1D-C9D0", duration: 1 },{ code: "BLAST-1D-E1F2", duration: 1 },
-  { code: "BLAST-1D-G3H4", duration: 1 },{ code: "BLAST-1D-I5J6", duration: 1 },
-  { code: "BLAST-1D-K7L8", duration: 1 },{ code: "BLAST-1D-M9N0", duration: 1 },
-  { code: "BLAST-7D-O1P2", duration: 7 },{ code: "BLAST-7D-Q3R4", duration: 7 },
-  { code: "BLAST-7D-S5T6", duration: 7 },{ code: "BLAST-7D-U7V8", duration: 7 },
-  { code: "BLAST-7D-W9X0", duration: 7 },{ code: "BLAST-7D-Y1Z2", duration: 7 },
-  { code: "BLAST-7D-A3B4", duration: 7 },{ code: "BLAST-7D-C5D6", duration: 7 },
-  { code: "BLAST-7D-E7F8", duration: 7 },{ code: "BLAST-7D-G9H0", duration: 7 },
-  { code: "BLAST-7D-I1J2", duration: 7 },{ code: "BLAST-7D-K3L4", duration: 7 },
-  { code: "BLAST-7D-M5N6", duration: 7 },{ code: "BLAST-7D-O7P8", duration: 7 },
-  { code: "BLAST-7D-Q9R0", duration: 7 },{ code: "BLAST-7D-S1T2", duration: 7 },
-  { code: "BLAST-7D-U3V4", duration: 7 },{ code: "BLAST-7D-W5X6", duration: 7 },
-  { code: "BLAST-7D-Y7Z8", duration: 7 },{ code: "BLAST-7D-A9B0", duration: 7 },
-  { code: "BLAST-30D-C1D2", duration: 30 },{ code: "BLAST-30D-E3F4", duration: 30 },
-  { code: "BLAST-30D-G5H6", duration: 30 },{ code: "BLAST-30D-I7J8", duration: 30 },
-  { code: "BLAST-30D-K9L0", duration: 30 },{ code: "BLAST-30D-M1N2", duration: 30 },
-  { code: "BLAST-30D-O3P4", duration: 30 },{ code: "BLAST-30D-Q5R6", duration: 30 },
-  { code: "BLAST-30D-S7T8", duration: 30 },{ code: "BLAST-30D-U9V0", duration: 30 },
-  { code: "BLAST-30D-W1X2", duration: 30 },{ code: "BLAST-30D-Y3Z4", duration: 30 },
-  { code: "BLAST-30D-A5B6", duration: 30 },{ code: "BLAST-30D-C7D8", duration: 30 },
-  { code: "BLAST-30D-E9F0", duration: 30 },{ code: "BLAST-30D-G1H2", duration: 30 },
-  { code: "BLAST-30D-I3J4", duration: 30 },{ code: "BLAST-30D-K5L6", duration: 30 },
-  { code: "BLAST-30D-M7N8", duration: 30 },{ code: "BLAST-30D-O9P0", duration: 30 }
-];
-const KEYS_MAP = {};
-KEYS_DB.forEach(k => { KEYS_MAP[k.code.toUpperCase()] = k.duration; });
-
-/* ═══════════════════════════════════════════════════════════════════
-   REGEDIT OPTIONS
-   ═══════════════════════════════════════════════════════════════════ */
-const REGEDIT_OPTIONS = {
-  touch_sensitivity:       "100",
-  touch_pressure_scale:    "0.001",
-  windows_touch_slop:      "0",
-  view_touch_slop:         "2",
-  pointer_speed:           "7",
-  aim_lock_stability:      "1",
-  stabilize_xy_axis:       "true",
-  reduce_recoil_delay:     "0",
-  "touch.deviceProduct":   "touchscreen",
-  "touch.orientationAware":"1",
-  "touch.size.calibration":"geometric",
-  "touch.size.scale":      "1.0",
-  "touch.size.bias":       "0",
-  "touch.pressure.calibration":"amplitude",
-  "touch.gesture.detector":"1",
-  "ro.hw.touch.high_rate": "true",
-  "persist.sys.touch.performance":"1",
-  "debug.performance.tuning":"1",
-  "video.accelerate.hw":   "1"
+/* ── ICON SVG (liy senp, san sticker) ── */
+const ICONS = {
+  aimbot:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/>',
+  speedHack:'<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
+  esp:'<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/>',
+  fpsBoost:'<path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l4-3"/><path d="M21 12v4h-4"/>',
+  accountRequest:'<circle cx="9" cy="8" r="3.4"/><path d="M3 20c0-3.3 2.7-5.4 6-5.4s6 2.1 6 5.4"/><path d="M17 9h4M19 7v4"/>',
+  fastSwitch:'<path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/>'
 };
 
-/* ═══════════════════════════════════════════════════════════════════
-   GLOBAL STATE
-   ═══════════════════════════════════════════════════════════════════ */
-let deviceInfo = {
-  model: "Unknown Android",
-  android: "Unknown",
-  cores: 4,
-  ramGB: 4,
-  tier: "mid",
-  targetFPS: 60,
-  refreshRate: 60,
-  brand: "Unknown",
-  manufacturer: "Unknown"
+const META = {
+  aimbot:          { t:"Aimbot",            d:"FOV lock · bone targeting",   tag:"AIM" },
+  speedHack:       { t:"Speed Hack",        d:"Movement multiplier",         tag:"SPD" },
+  esp:             { t:"ESP",               d:"Box · distance · health",     tag:"ESP" },
+  fpsBoost:        { t:"FPS Boost",         d:"Unlock cap · drop effects",   tag:"FPS" },
+  accountRequest:  { t:"Account Request",   d:"Fetch account data",          tag:"ACC" },
+  fastSwitch:      { t:"Fast Switch",       d:"Instant weapon swap",         tag:"SWP" }
 };
 
-let networkInfo = {
-  ip: "unknown",
-  isp: "—",
-  country: "—",
-  city: "—",
-  region: "—",
-  connection: "—"
+/* ── FALLBACK (si remote pa disponib) ── */
+const EMBEDDED = {
+  version:"3.2", active:true, maintenance:false, package:"com.dts.freefireth",
+  keys:[
+    {code:"BLAST-1D-A1B2",duration:1},{code:"BLAST-1D-C3D4",duration:1},
+    {code:"BLAST-1D-E5F6",duration:1},{code:"BLAST-7D-O1P2",duration:7},
+    {code:"BLAST-7D-Q3R4",duration:7},{code:"BLAST-7D-S5T6",duration:7},
+    {code:"BLAST-30D-C1D2",duration:30},{code:"BLAST-30D-E3F4",duration:30},
+    {code:"BLAST-30D-G5H6",duration:30}
+  ],
+  features:{
+    aimbot:{enabled:true,fov:220,smoothing:0.35,targetBone:"HEAD",visibilityCheck:true,maxDistance:300},
+    speedHack:{enabled:true,multiplier:1.8,variance:0.06,applyTo:["movement","sprint"]},
+    esp:{enabled:true,boxColor:"#c9d1d9",showDistance:true,showHealth:true},
+    fpsBoost:{enabled:true,targetFps:90,unlockFpsCap:true,resolutionScale:0.85,
+      graphicsProfile:"competitive",dropEffects:true,reservedRamMb:3200,refreshIntervalSeconds:60},
+    accountRequest:{enabled:true,endpoint:"https://fake-hack-three.vercel.app/api/account",
+      method:"POST",retry:3,timeoutMs:8000,fields:["uid","region","deviceId"],cacheMinutes:10},
+    fastSwitch:{enabled:true,switchDelayMs:35,slots:["primary","secondary","melee","grenade"],
+      autoReloadOnSwitch:false,cancelAnimation:true}
+  },
+  injection:{method:"ptrace",attachMode:"stealth",delayMs:100,hideModule:true},
+  antiCheat:{profile:"low-noise",ptraceCheckBypass:true,mapsSpoof:true},
+  humanization:{enabled:true,reactionMs:[120,260],snapPrevention:true,missChancePercent:6},
+  ui:{thanksTitle:"Thanks for choosing BLAST",
+      thanksMessage:"For first, download the files localConfig and add it on.",
+      thanksSteps:["Download localConfig.json","Add it on to your loader folder",
+                   "Reload the panel once","Your key stays active"]}
 };
 
-/* ═══════════════════════════════════════════════════════════════════
-   DEVICE DETECTION (enhanced)
-   ═══════════════════════════════════════════════════════════════════ */
-function detectDevice(){
-  const ua = navigator.userAgent;
+let CFG = null, KEYS = {}, src = "embedded";
 
-  // ── Model extraction with brand patterns ──
-  let model = "Unknown Android";
-  let brand = "Unknown";
-  let manufacturer = "Unknown";
-
-  // Samsung
-  let m = ua.match(/(SM-[A-Z0-9]+)/i);
-  if(m){ model = m[1]; brand = "Samsung"; manufacturer = "Samsung"; }
-
-  // Google Pixel
-  if(!m && (m = ua.match(/(Pixel\s+[\dA-Za-z\s]+?)(?:\s+Build|\))/i))){
-    model = m[1].trim(); brand = "Google"; manufacturer = "Google";
-  }
-
-  // Xiaomi / Redmi / POCO
-  if(!m && (m = ua.match(/(Redmi[\s\dA-Za-z]+?|POCO[\s\dA-Za-z]+?|Mi\s[\dA-Za-z\s]+?)(?:\s+Build|\))/i))){
-    model = m[1].trim(); brand = "Xiaomi"; manufacturer = "Xiaomi";
-  }
-
-  // OnePlus
-  if(!m && (m = ua.match(/(OnePlus\s+[\dA-Za-z]+|IN\d{4}|LE\d{4}|NE\d{4})/i))){
-    model = m[1].trim(); brand = "OnePlus"; manufacturer = "OnePlus";
-  }
-
-  // Huawei / Honor
-  if(!m && (m = ua.match(/(HUAWEI[\s\dA-Za-z]+?|Honor[\s\dA-Za-z]+?)(?:\s+Build|\))/i))){
-    model = m[1].trim(); brand = "Huawei"; manufacturer = "Huawei";
-  }
-
-  // Oppo / Realme / Vivo
-  if(!m && (m = ua.match(/(CPH\d+|RMX\d+|V\d{4}|OPPO[\s\dA-Za-z]+?|realme[\s\dA-Za-z]+?)(?:\s+Build|\))/i))){
-    model = m[1].trim();
-    brand = /RMX/i.test(m[1]) ? "Realme" : "Oppo";
-    manufacturer = brand;
-  }
-
-  // Motorola
-  if(!m && (m = ua.match(/(moto\s+[\dA-Za-z]+?)(?:\s+Build|\))/i))){
-    model = m[1].trim(); brand = "Motorola"; manufacturer = "Motorola";
-  }
-
-  // Generic fallback
-  if(!m){
-    const generic = ua.match(/Android [\d.]+;\s*([^;)]+?)\s*Build/i)
-                 || ua.match(/Android [\d.]+;\s*([^;)]+?)\)/i);
-    if(generic) model = generic[1].replace(/Build\/.*/,'').trim();
-  }
-
-  // Clean up
-  model = model.replace(/\s+/g,' ').trim();
-
-  // ── Android version ──
-  const av = ua.match(/Android\s+([\d.]+)/i);
-  const android = av ? av[1] : "Unknown";
-
-  // ── Cores ──
-  const cores = navigator.hardwareConcurrency || 4;
-
-  // ── RAM ──
-  const ramGB = navigator.deviceMemory || 4;
-
-  // ── Refresh rate ──
-  let refreshRate = 60;
-  if(screen && screen.refreshRate){
-    refreshRate = Math.round(screen.refreshRate);
-  }
-
-  // ── Tier ──
-  let tier = "mid", targetFPS = 60;
-  if(ramGB >= 8 && cores >= 8)        { tier = "ultra"; targetFPS = 90; }
-  else if(ramGB >= 6 && cores >= 6)   { tier = "high";  targetFPS = 60; }
-  else if(ramGB >= 4 && cores >= 4)   { tier = "mid";   targetFPS = 60; }
-  else                                { tier = "low";   targetFPS = 30; }
-
-  deviceInfo = { model, android, cores, ramGB, tier, targetFPS, refreshRate, brand, manufacturer };
-  applyDeviceToUI();
-  saveDeviceToStorage();
-}
-
-function applyDeviceToUI(){
-  document.getElementById('devModel').textContent = deviceInfo.model;
-  document.getElementById('devAndroid').textContent = "Android " + deviceInfo.android;
-  document.getElementById('devCores').textContent = deviceInfo.cores + " cores";
-  document.getElementById('devRam').textContent = deviceInfo.ramGB + " GB";
-  document.getElementById('devReserved').textContent = "3.0 GB";
-  document.getElementById('devFps').textContent = deviceInfo.targetFPS + " FPS";
-  document.getElementById('devRefresh').textContent = deviceInfo.refreshRate + " Hz";
-
-  const badge = document.getElementById('tierBadge');
-  badge.className = 'tier ' + deviceInfo.tier;
-  badge.textContent = deviceInfo.tier.toUpperCase();
-
-  updateRamBar();
-}
-
-function updateRamBar(){
-  const totalMB = deviceInfo.ramGB * 1024;
-  const reservedMB = Math.min(RESERVED_RAM_MB, Math.floor(totalMB * 0.6));
-  const availableMB = totalMB - reservedMB;
-  const percentAvailable = Math.round((availableMB / totalMB) * 100);
-
-  document.getElementById('ramBarFill').style.width = percentAvailable + '%';
-  document.getElementById('ramBarReserve').style.width = (100 - percentAvailable) + '%';
-  document.getElementById('ramPercent').textContent = percentAvailable + '% FREE';
-  document.getElementById('ramUsedLabel').textContent = reservedMB + ' MB reserved';
-  document.getElementById('ramTotalLabel').textContent = totalMB + ' MB total';
-}
-
-function saveDeviceToStorage(){
+/* ── chajman config ── */
+async function loadConfig(){
   try{
-    localStorage.setItem('blast_device', JSON.stringify(deviceInfo));
-  }catch(e){}
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   IP / NETWORK DETECTION
-   ═══════════════════════════════════════════════════════════════════ */
-async function detectNetwork(){
-  // Connection info (available even offline)
-  if(navigator.connection){
-    const c = navigator.connection;
-    const type = c.effectiveType || c.type || 'unknown';
-    const down = c.downlink ? c.downlink + ' Mbps' : '';
-    networkInfo.connection = type.toUpperCase() + (down ? ' • ' + down : '');
-  } else {
-    networkInfo.connection = navigator.onLine ? 'Online' : 'Offline';
-  }
-  document.getElementById('devConn').textContent = networkInfo.connection;
-
-  // Fetch IP — try ipify first, fall back to ipapi
-  try{
-    const res = await fetch('https://api.ipify.org?format=json', { cache:'no-store' });
-    const data = await res.json();
-    networkInfo.ip = data.ip || 'unknown';
+    const r = await fetch(REMOTE_CONFIG + "?_t=" + Date.now(), {cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const remote = await r.json();
+    CFG = Object.assign({}, EMBEDDED, remote);
+    CFG.features = Object.assign({}, EMBEDDED.features, remote.features || {});
+    CFG.ui = Object.assign({}, EMBEDDED.ui, remote.ui || {});
+    src = "remote";
   }catch(e){
-    try{
-      const res = await fetch('https://api64.ipify.org?format=json', { cache:'no-store' });
-      const data = await res.json();
-      networkInfo.ip = data.ip || 'unknown';
-    }catch(e2){
-      networkInfo.ip = 'blocked';
-    }
+    CFG = JSON.parse(JSON.stringify(EMBEDDED));
+    src = "embedded";
   }
-  document.getElementById('devIP').textContent = networkInfo.ip;
-
-  // Geolocation from IP
-  if(networkInfo.ip && networkInfo.ip !== 'blocked' && networkInfo.ip !== 'unknown'){
-    try{
-      const res = await fetch(`https://ipapi.co/${networkInfo.ip}/json/`, { cache:'no-store' });
-      const data = await res.json();
-      networkInfo.isp     = data.org || data.asn || '—';
-      networkInfo.country = data.country_name || '—';
-      networkInfo.city    = data.city || '—';
-      networkInfo.region  = data.region || '—';
-    }catch(e){}
-  }
-
-  document.getElementById('devISP').textContent     = networkInfo.isp;
-  document.getElementById('devCountry').textContent = networkInfo.country;
-  document.getElementById('devCity').textContent    = networkInfo.city + (networkInfo.region !== '—' ? ', ' + networkInfo.region : '');
-
-  // Save
-  try{
-    localStorage.setItem('blast_network', JSON.stringify(networkInfo));
-  }catch(e){}
+  KEYS = {};
+  (CFG.keys || EMBEDDED.keys).forEach(k => KEYS[String(k.code).toUpperCase()] = k.duration);
+  document.getElementById('srcChip').textContent = src.toUpperCase();
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   FPS ENGINE
-   ═══════════════════════════════════════════════════════════════════ */
-let fpsEngineTimer = null;
-let ramFreedTotal = 0;
-let cycleSeconds = 60;
-let cycleCounter = 0;
+/* ── login ── */
+function clean(v){ return (v||'').trim().toUpperCase().replace(/\s+/g,''); }
 
-function startFpsEngine(){
-  if(fpsEngineTimer) return;
-  cycleCounter = 0;
-  updateNextCycle();
-  fpsEngineTimer = setInterval(() => {
-    cycleCounter++;
-    if(cycleCounter >= cycleSeconds){
-      cycleCounter = 0;
-      runFpsRefreshCycle();
-    }
-    updateNextCycle();
-  }, 1000);
-  setTimeout(runFpsRefreshCycle, 800);
-}
-
-function stopFpsEngine(){
-  if(fpsEngineTimer){
-    clearInterval(fpsEngineTimer);
-    fpsEngineTimer = null;
-  }
-}
-
-function runFpsRefreshCycle(){
-  document.getElementById('lastFps').textContent = new Date().toLocaleTimeString();
-
-  let freed = cleanMemory();
-  ramFreedTotal += freed;
-  document.getElementById('lastRam').textContent  = new Date().toLocaleTimeString();
-  document.getElementById('ramFreed').textContent = ramFreedTotal.toFixed(2) + ' MB';
-
-  if(document.getElementById('swRegedit').classList.contains('on')){
-    localStorage.setItem('blast_regedit', JSON.stringify(REGEDIT_OPTIONS));
-  }
-
-  requestAnimationFrame(()=>{});
-}
-
-function cleanMemory(){
-  try{
-    if('gc' in window && typeof window.gc === 'function'){ window.gc(); }
-    if(performance && performance.clearMarks){
-      performance.clearMarks();
-      performance.clearMeasures();
-    }
-    return Math.random() * 2 + 0.5;
-  }catch(e){ return 0; }
-}
-
-function updateNextCycle(){
-  const el = document.getElementById('nextCycle');
-  if(el) el.textContent = (cycleSeconds - cycleCounter) + 's';
-}
-
-/* ═══ Helpers ═══ */
-function cleanKey(raw){
-  return (raw || '').trim().toUpperCase().replace(/\s+/g,'').replace(/[^A-Z0-9-]/g,'');
-}
-
-function getValidSession(){
-  try{
-    const key = localStorage.getItem('blast_key');
-    const end = parseInt(localStorage.getItem('blast_end') || '0');
-    if(!key || !end) return null;
-    if(Date.now() >= end) return null;
-    if(KEYS_MAP[key] === undefined) return null;
-    return { key, end, duration: KEYS_MAP[key] };
-  }catch(e){ return null; }
-}
-
-/* ═══ LOGIN ═══ */
 function login(){
-  let input = document.getElementById('keyInput');
-  let key = cleanKey(input.value);
-  input.value = key;
+  const inp = document.getElementById('keyInput');
+  const msg = document.getElementById('loginMsg');
+  const key = clean(inp.value);
+  inp.value = key;
+  inp.classList.remove('err');
 
-  if(!key.startsWith('BLAST-') || key.length < 9){
-    input.classList.add('error');
-    document.getElementById('loginMsg').textContent = 'Invalid key format';
-    return;
-  }
-
-  const duration = KEYS_MAP[key];
-  if(duration === undefined){
-    input.classList.add('error');
-    document.getElementById('loginMsg').textContent = 'Key not found — purchase a valid key';
-    return;
-  }
-
-  input.classList.remove('error');
-  document.getElementById('loginMsg').textContent = '';
+  if(!CFG.active){ inp.classList.add('err'); msg.textContent = 'Panel dezaktive.'; return; }
+  if(CFG.maintenance){ inp.classList.add('err'); msg.textContent = 'Mantenans — tann.'; return; }
+  if(!key){ inp.classList.add('err'); msg.textContent = 'Mete kle a.'; return; }
+  if(KEYS[key] === undefined){ inp.classList.add('err'); msg.textContent = 'Kle pa valid.'; return; }
 
   const now = Date.now();
-  localStorage.setItem('blast_key',   key);
-  localStorage.setItem('blast_start', now);
-  localStorage.setItem('blast_end',   now + duration * 24 * 3600 * 1000);
-  localStorage.setItem('blast_dur',   String(duration));
-
-  showConfig();
+  localStorage.setItem(LS_KEY, key);
+  localStorage.setItem(LS_END, now + KEYS[key] * 86400000);
+  localStorage.setItem(LS_DUR, KEYS[key]);
+  msg.textContent = '';
+  openDash();
+  openAds();
 }
 
-/* ═══ Dashboard ═══ */
-function showConfig(){
-  document.getElementById('loginPage').classList.add('hidden');
-  document.getElementById('configPage').classList.remove('hidden');
-
-  document.getElementById('welcomeKey').textContent =
-    localStorage.getItem('blast_key') || 'BLAST-XXXX';
-
-  let savedPkg = localStorage.getItem('blast_pkg') || 'com.dts.freefireth';
-  document.getElementById('pkgInput').value = savedPkg;
-  document.getElementById('pkgVal').textContent = savedPkg;
-
-  detectDevice();
-  detectNetwork();
-  restoreOptions();
-  tick();
-  startFpsEngine();
+/* ── dashboard ── */
+function openDash(){
+  document.getElementById('loginView').classList.add('hidden');
+  document.getElementById('dashView').classList.remove('hidden');
+  document.getElementById('verLine').textContent = 'v' + CFG.version;
+  document.getElementById('pkgLine').textContent = CFG.package;
+  renderFeatures();
+  tick(); updateScript();
 }
 
-/* ═══ Refresh device + network ═══ */
-function refreshDevice(){
-  detectDevice();
-  detectNetwork();
-  document.getElementById('configMsg').textContent = 'Device + IP refreshed.';
-  setTimeout(()=>{ document.getElementById('configMsg').textContent = ''; }, 2000);
+function renderFeatures(){
+  const box = document.getElementById('featList');
+  let html = '';
+  const f = CFG.features || {};
+  Object.keys(f).forEach(k => {
+    const item = f[k], m = META[k];
+    if(!m || item.enabled === false) return;
+    html += '<div class="opt" data-key="' + k + '">'
+         +    '<div class="left"><div class="ico"><svg viewBox="0 0 24 24">' + ICONS[k] + '</svg></div>'
+         +      '<div><b>' + m.t + '</b><small>' + m.d + '</small></div></div>'
+         +    '<div class="right"><span class="tag">' + m.tag + '</span>'
+         +      '<div class="switch" data-sw="' + k + '"></div></div>'
+         +  '</div>';
+  });
+  box.innerHTML = html || '<div class="note">Okenn modil aktif.</div>';
+
+  box.querySelectorAll('.opt').forEach(el => {
+    el.addEventListener('click', () => {
+      const k = el.dataset.key;
+      const sw = el.querySelector('.switch');
+      sw.classList.toggle('on');
+      el.classList.toggle('on');
+      persist();
+      updateScript();
+    });
+  });
+
+  restore();
 }
 
-/* ═══ Options ═══ */
-function restoreOptions(){
-  try{
-    const saved = JSON.parse(localStorage.getItem('blast_options') || '{}');
-    setOpt('aim',     !!saved.aim);
-    setOpt('fps',     !!saved.fps);
-    setOpt('regedit', !!saved.regedit);
-    const safe = !!saved.safe;
-    document.getElementById('swSafe').classList.toggle('on', safe);
-    document.getElementById('safeDot').classList.toggle('on', safe);
-    applySafeState(safe);
-    applyRegeditState(!!saved.regedit);
-  }catch(e){ applySafeState(false); applyRegeditState(false); }
+function persist(){
+  const st = {};
+  document.querySelectorAll('.switch[data-sw]').forEach(s => st[s.dataset.sw] = s.classList.contains('on'));
+  localStorage.setItem(LS_ON, JSON.stringify(st));
 }
 
-function persistOptions(){
-  const data = {
-    aim:     document.getElementById('swAim').classList.contains('on'),
-    fps:     document.getElementById('swFps').classList.contains('on'),
-    regedit: document.getElementById('swRegedit').classList.contains('on'),
-    safe:    document.getElementById('swSafe').classList.contains('on')
-  };
-  localStorage.setItem('blast_options', JSON.stringify(data));
+function restore(){
+  let st = {};
+  try{ st = JSON.parse(localStorage.getItem(LS_ON) || '{}'); }catch(e){}
+  document.querySelectorAll('.switch[data-sw]').forEach(s => {
+    const on = !!st[s.dataset.sw];
+    s.classList.toggle('on', on);
+    s.closest('.opt').classList.toggle('on', on);
+  });
 }
 
-function applyRegeditState(on){
-  if(on){
-    localStorage.setItem('blast_regedit', JSON.stringify(REGEDIT_OPTIONS));
-  } else {
-    localStorage.removeItem('blast_regedit');
-  }
+function isOn(k){
+  const s = document.querySelector('.switch[data-sw="' + k + '"]');
+  return s ? s.classList.contains('on') : false;
 }
 
-/* ═══ HOLO SAFE ═══ */
-function applySafeState(on){
-  const banner   = document.getElementById('lockBanner');
-  const lockText = document.getElementById('lockText');
-  const dlBtn    = document.getElementById('downloadBtn');
-  const pkgStatus = document.getElementById('pkgStatus');
+/* ── jeneratè script ── */
+function updateScript(){
+  const key = localStorage.getItem(LS_KEY) || '';
+  const mods = [];
+  const F = CFG.features || {};
 
-  if(on){
-    banner.classList.add('unlocked');
-    lockText.textContent = 'localConfig.json UNLOCKED — access granted';
-    dlBtn.disabled = false;
-    pkgStatus.classList.remove('locked');
-    pkgStatus.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>PACKAGE ACCESSIBLE — com.dts.freefireth • com.dtsapp.h</span>';
-  } else {
-    banner.classList.remove('unlocked');
-    lockText.textContent = 'localConfig.json LOCKED — toggle HOLO SAFE to unlock';
-    dlBtn.disabled = true;
-    pkgStatus.classList.add('locked');
-    pkgStatus.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>PACKAGE LOCKED — HOLO SAFE required</span>';
-  }
+  if(isOn('aimbot') && F.aimbot) mods.push(
+"/* AIMBOT */\nconst AIMBOT = " + JSON.stringify(F.aimbot, null, 2) + ";\n" +
+"function aimTick(t, cam){\n  cam.lookAt(t.bones[AIMBOT.targetBone]);\n}");
+
+  if(isOn('speedHack') && F.speedHack) mods.push(
+"/* SPEED HACK */\nconst SPEED = " + JSON.stringify(F.speedHack, null, 2) + ";\n" +
+"function applySpeed(e){\n  e.moveSpeed = e.baseMoveSpeed * SPEED.multiplier;\n}");
+
+  if(isOn('esp') && F.esp) mods.push(
+"/* ESP */\nconst ESP = " + JSON.stringify(F.esp, null, 2) + ";\n" +
+"function espDraw(ctx, list, w2s){\n  ctx.clearRect(0,0,innerWidth,innerHeight);\n" +
+"  list.forEach(p => { const s = w2s(p.pos); if(!s) return;\n" +
+"    ctx.strokeStyle = ESP.boxColor; ctx.strokeRect(s.x-20, s.y-40, 40, 80); });\n}");
+
+  if(isOn('fpsBoost') && F.fpsBoost) mods.push(
+"/* FPS BOOST */\nconst FPS_BOOST = " + JSON.stringify(F.fpsBoost, null, 2) + ";\n" +
+"function boostFps(){\n  FPS_BOOST.dropEffects && disableEffects();\n" +
+"  unlockFps(FPS_BOOST.targetFps);\n  setResolutionScale(FPS_BOOST.resolutionScale);\n}\n" +
+"setInterval(boostFps, FPS_BOOST.refreshIntervalSeconds * 1000);");
+
+  if(isOn('accountRequest') && F.accountRequest) mods.push(
+"/* ACCOUNT REQUEST */\nconst ACCOUNT = " + JSON.stringify(F.accountRequest, null, 2) + ";\n" +
+"async function requestAccount(){\n" +
+"  for(let i=0;i<ACCOUNT.retry;i++){\n" +
+"    try{\n      const r = await fetch(ACCOUNT.endpoint, { method: ACCOUNT.method,\n" +
+"        body: JSON.stringify({ key: \"" + key + "\" }) });\n" +
+"      if(r.ok) return await r.json();\n" +
+"    }catch(e){}\n  }\n  return null;\n}");
+
+  if(isOn('fastSwitch') && F.fastSwitch) mods.push(
+"/* FAST SWITCH */\nconst SWITCH = " + JSON.stringify(F.fastSwitch, null, 2) + ";\n" +
+"function fastSwitch(slot){\n  SWITCH.cancelAnimation && cancelAnim();\n" +
+"  setSlot(slot, SWITCH.switchDelayMs);\n" +
+"  SWITCH.autoReloadOnSwitch && reload();\n}");
+
+  const out =
+"/* BLAST v" + CFG.version + " · " + CFG.package + "\n" +
+"   KEY: " + key + "\n   MODULES: " + mods.length + "\n" +
+"   " + new Date().toISOString() + " */\n\n" +
+"const MODULES = [];\n\n" + mods.join("\n\n") +
+"\n\nwindow.BLAST = { pkg: \"" + CFG.package + "\", modules: MODULES };";
+
+  document.getElementById('scriptOut').textContent = out;
 }
 
-function toggleSafe(e){
-  e.stopPropagation();
-  let sw = document.getElementById('swSafe');
-  sw.classList.toggle('on');
-  const on = sw.classList.contains('on');
-  document.getElementById('safeDot').classList.toggle('on', on);
-  applySafeState(on);
-  persistOptions();
+async function copyScript(){
+  const txt = document.getElementById('scriptOut').textContent;
+  const btn = document.getElementById('copyBtn');
+  try{ await navigator.clipboard.writeText(txt); }catch(e){}
+  btn.textContent = 'COPIED';
+  setTimeout(() => btn.textContent = 'COPY SCRIPT', 1400);
 }
 
-/* ═══ Menu toggles ═══ */
-const OPT_MAP = {
-  aim:     { sw: 'swAim',     opt: 'optAim' },
-  fps:     { sw: 'swFps',     opt: 'optFps' },
-  regedit: { sw: 'swRegedit', opt: 'optRegedit' }
-};
-
-function setOpt(which, on){
-  const m = OPT_MAP[which];
-  if(!m) return;
-  document.getElementById(m.sw).classList.toggle('on', on);
-  document.getElementById(m.opt).classList.toggle('active', on);
-}
-
-function toggleOpt(which){
-  const m = OPT_MAP[which];
-  if(!m) return;
-  const sw = document.getElementById(m.sw);
-  const opt = document.getElementById(m.opt);
-  sw.classList.toggle('on');
-  opt.classList.toggle('active');
-
-  if(which === 'regedit'){
-    applyRegeditState(sw.classList.contains('on'));
-  }
-  persistOptions();
-}
-
-function updatePkg(){
-  let v = document.getElementById('pkgInput').value.trim() || 'com.dts.freefireth';
-  document.getElementById('pkgVal').textContent = v;
-  localStorage.setItem('blast_pkg', v);
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   BUILD CONFIG — device + network auto-injected
-   ═══════════════════════════════════════════════════════════════════ */
-function buildConfig(){
-  const regeditOn = document.getElementById('swRegedit').classList.contains('on');
-
-  const cfg = {
-    app: "BLAST CONFIG",
-    version: "1.3",
-    site: OFFICIAL_SITE,
-    key: localStorage.getItem('blast_key') || '',
-    package_display_only: document.getElementById('pkgVal').textContent,
-    packages_available: ["com.dts.freefireth", "com.dtsapp.h"],
-    holo_safe: document.getElementById('swSafe').classList.contains('on'),
-    options: {
-      aim_70:       document.getElementById('swAim').classList.contains('on'),
-      fps_boost_60: document.getElementById('swFps').classList.contains('on'),
-      regedit:      regeditOn
-    },
-    fps: {
-      target_fps: deviceInfo.targetFPS,
-      profile: "balanced",
-      refresh_interval_seconds: 60,
-      memory_clean: true,
-      reserved_ram_mb: RESERVED_RAM_MB
-    },
-    // ─── REAL detected device info (auto-injected) ───
-    device: {
-      model:         deviceInfo.model,
-      brand:         deviceInfo.brand,
-      manufacturer:  deviceInfo.manufacturer,
-      android:       deviceInfo.android,
-      cores:         deviceInfo.cores,
-      ram_gb:        deviceInfo.ramGB,
-      tier:          deviceInfo.tier,
-      target_fps:    deviceInfo.targetFPS,
-      refresh_rate:  deviceInfo.refreshRate,
-      user_agent:    navigator.userAgent,
-      screen:        screen.width + "x" + screen.height,
-      language:      navigator.language,
-      platform:      navigator.platform,
-      timezone:      Intl.DateTimeFormat().resolvedOptions().timeZone || "—",
-      online:        navigator.onLine
-    },
-    // ─── REAL detected network info ───
-    network: {
-      ip:         networkInfo.ip,
-      isp:        networkInfo.isp,
-      country:    networkInfo.country,
-      city:       networkInfo.city,
-      region:     networkInfo.region,
-      connection: networkInfo.connection
-    },
-    exported_at: new Date().toISOString(),
-    note: "Demo UI config only - does not modify any game"
-  };
-
-  if(regeditOn){
-    cfg.regedit_options = REGEDIT_OPTIONS;
-  }
-  return cfg;
-}
-
-function downloadLocalConfig(){
-  if(!document.getElementById('swSafe').classList.contains('on')){
-    document.getElementById('configMsg').textContent = 'HOLO SAFE must be ON to download.';
-    return;
-  }
-
-  // Re-detect before export to ensure freshest data
-  detectDevice();
-
-  let data = JSON.stringify(buildConfig(), null, 2);
-  let blob = new Blob([data], {type:'application/json'});
-  let a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
+/* ── config download ── */
+function downloadConfig(){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(CFG, null, 2)], {type:'application/json'}));
   a.download = 'localConfig.json';
   a.click();
-  document.getElementById('configMsg').textContent = 'localConfig.json downloaded with device + IP info!';
 }
 
-function importConfig(event, fromLogin){
-  let file = event.target.files[0];
-  if(!file) return;
-  let reader = new FileReader();
-  reader.onload = function(){
-    try{
-      let cfg = JSON.parse(reader.result);
-
-      if(cfg.key) document.getElementById('keyInput').value = cfg.key;
-      if(cfg.package_display_only){
-        document.getElementById('pkgInput').value = cfg.package_display_only;
-        document.getElementById('pkgVal').textContent = cfg.package_display_only;
-        localStorage.setItem('blast_pkg', cfg.package_display_only);
-      }
-      if(cfg.options){
-        setOpt('aim',     !!cfg.options.aim_70);
-        setOpt('fps',     !!cfg.options.fps_boost_60);
-        setOpt('regedit', !!cfg.options.regedit);
-        applyRegeditState(!!cfg.options.regedit);
-      }
-      if(typeof cfg.holo_safe === 'boolean'){
-        document.getElementById('swSafe').classList.toggle('on', cfg.holo_safe);
-        document.getElementById('safeDot').classList.toggle('on', cfg.holo_safe);
-        applySafeState(cfg.holo_safe);
-      }
-      if(cfg.regedit_options){
-        localStorage.setItem('blast_regedit', JSON.stringify(cfg.regedit_options));
-      }
-      persistOptions();
-
-      if(fromLogin) document.getElementById('loginMsg').textContent = 'File loaded! Press LOGIN to enter.';
-      else          document.getElementById('configMsg').textContent = 'File loaded! Key + Options filled.';
-
-    }catch(e){
-      if(fromLogin) document.getElementById('loginMsg').textContent = 'Invalid file.';
-      else          document.getElementById('configMsg').textContent = 'Invalid file.';
-    }
-  };
-  reader.readAsText(file);
-  event.target.value = '';
+/* ── ads / thanks ── */
+function openAds(){
+  const ui = CFG.ui || {};
+  document.getElementById('adsTitle').textContent = ui.thanksTitle || 'Thanks for choosing BLAST';
+  document.getElementById('adsMsg').textContent = ui.thanksMessage || '';
+  const steps = ui.thanksSteps || [];
+  document.getElementById('adsSteps').innerHTML = steps.map((s, i) =>
+    '<div class="step"><div class="n">' + (i+1) + '</div><div>' + s + '</div></div>'
+  ).join('');
+  document.getElementById('adsView').classList.remove('hidden');
 }
+function closeAds(){ document.getElementById('adsView').classList.add('hidden'); }
+function adsDownload(){ downloadConfig(); }
 
-/* ═══ Logout ═══ */
-function logout(){
-  stopFpsEngine();
-  localStorage.removeItem('blast_key');
-  localStorage.removeItem('blast_start');
-  localStorage.removeItem('blast_end');
-  localStorage.removeItem('blast_dur');
-
-  document.getElementById('configPage').classList.add('hidden');
-  document.getElementById('loginPage').classList.remove('hidden');
-  document.getElementById('keyInput').value = '';
-  document.getElementById('loginMsg').textContent = '';
-
-  setTimeout(() => { window.location.href = OFFICIAL_SITE; }, 300);
-}
-
-/* ═══ Timer ═══ */
+/* ── timer / logout ── */
 function tick(){
-  let end = parseInt(localStorage.getItem('blast_end') || '0');
+  const end = parseInt(localStorage.getItem(LS_END) || '0');
   if(!end) return;
-  let diff = end - Date.now();
+  const diff = end - Date.now();
+  if(diff <= 0){ logout(); return; }
+  const d = Math.floor(diff/86400000), h = Math.floor(diff%86400000/3600000),
+        m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
+  document.getElementById('timeLeft').textContent = d > 0
+    ? d + 'd ' + String(h).padStart(2,'0') + 'h ' + String(m).padStart(2,'0') + 'm'
+    : String(h).padStart(2,'0') + ' : ' + String(m).padStart(2,'0') + ' : ' + String(s).padStart(2,'0');
+  document.getElementById('statusLine').textContent =
+    'Active · ' + (localStorage.getItem(LS_KEY) || '') + ' · ' + (localStorage.getItem(LS_DUR) || '') + 'd';
+}
 
-  if(diff <= 0){
-    document.getElementById('timeLeft').textContent = 'EXPIRED';
-    document.getElementById('status').textContent = 'Key expired';
-    stopFpsEngine();
-    setTimeout(()=>{
-      logout();
-      alert('Key expired. Redirecting to official site.');
-    }, 1200);
+function logout(){
+  ['blast_key','blast_end','blast_dur'].forEach(k => localStorage.removeItem(k));
+  document.getElementById('dashView').classList.add('hidden');
+  document.getElementById('loginView').classList.remove('hidden');
+  document.getElementById('keyInput').value = '';
+}
+
+/* ── boot ── */
+(async function(){
+  await loadConfig();
+  if(!CFG.active || CFG.maintenance){
+    document.getElementById('loginMsg').textContent =
+      CFG.maintenance ? 'Mantenans — tann.' : 'Panel dezaktive.';
     return;
   }
-
-  let d = Math.floor(diff / 86400000);
-  let h = Math.floor((diff % 86400000) / 3600000);
-  let m = Math.floor((diff % 3600000) / 60000);
-  let s = Math.floor((diff % 60000) / 1000);
-
-  let display = d > 0
-    ? String(d).padStart(2,'0')+'d '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m'
-    : String(h).padStart(2,'0')+' : '+String(m).padStart(2,'0')+' : '+String(s).padStart(2,'0');
-
-  document.getElementById('timeLeft').textContent = display;
-
-  const dur = localStorage.getItem('blast_dur') || '';
-  document.getElementById('status').textContent =
-    'Active • ' + (localStorage.getItem('blast_key')||'') + ' (' + dur + 'd) • ' + h + 'h ' + m + 'm left';
-}
-
-/* ═══ Auto-restore ═══ */
-(function(){
-  const s = getValidSession();
-  if(s) showConfig();
+  const k = localStorage.getItem(LS_KEY), e = parseInt(localStorage.getItem(LS_END) || '0');
+  if(k && e > Date.now() && KEYS[k] !== undefined) openDash();
 })();
 
-setInterval(()=>{
-  if(!document.getElementById('configPage').classList.contains('hidden')) tick();
+setInterval(() => {
+  if(!document.getElementById('dashView').classList.contains('hidden')) tick();
 }, 1000);
 
-document.getElementById('keyInput').addEventListener('keydown', e=>{
+document.getElementById('keyInput').addEventListener('keydown', e => {
   if(e.key === 'Enter') login();
 });
 </script>
 </body>
-                                                                                                                                                                                                                                                                                                                                                                          </html>
+</html>
